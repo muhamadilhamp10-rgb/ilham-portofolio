@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilham | Web Developer</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#0f0f0f;
+  color:white;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ===== Animated Background ===== */
+body::before{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, rgba(0,240,255,0.4) 0%, transparent 70%);
+  top:-200px;
+  left:-200px;
+  animation:moveGlow 10s infinite alternate ease-in-out;
+  z-index:-1;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, rgba(0,119,255,0.4) 0%, transparent 70%);
+  bottom:-200px;
+  right:-200px;
+  animation:moveGlow2 12s infinite alternate ease-in-out;
+  z-index:-1;
+}
+
+@keyframes moveGlow{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(200px,200px);}
+}
+
+@keyframes moveGlow2{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(-200px,-200px);}
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;
+  width:100%;
+  padding:15px 40px;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:space-between;
+  z-index:1000;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#00f0ff;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 40px;
+}
+
+.hero h1{
+  font-size:50px;
+  background:linear-gradient(90deg,#00f0ff,#0077ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  margin-top:20px;
+  max-width:500px;
+  color:#aaa;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  background:#00f0ff;
+  color:black;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn:hover{
+  box-shadow:0 0 20px #00f0ff;
+  transform:translateY(-3px);
+}
+
+/* ===== SECTION ===== */
+section{
+  padding:100px 40px;
+}
+
+.title{
+  font-size:30px;
+  margin-bottom:40px;
+}
+
+/* ===== SERVICES ===== */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.service-card{
+  background:#1a1a1a;
+  padding:25px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.service-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 15px #00f0ff;
+}
+
+/* ===== PORTFOLIO ===== */
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.portfolio-card{
+  background:#1a1a1a;
+  border-radius:10px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.portfolio-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  transition:0.4s;
+}
+
+.portfolio-card:hover img{
+  transform:scale(1.05);
+}
+
+.portfolio-content{
+  padding:20px;
+}
+
+.portfolio-card:hover{
+  box-shadow:0 0 20px #00f0ff;
+  transform:translateY(-5px);
+}
+
+/* ===== CTA ===== */
+.cta{
+  text-align:center;
+  background:linear-gradient(90deg,#001f3f,#003366);
+}
+
+/* ===== WA FLOAT ===== */
+.wa{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#00f0ff;
+  color:black;
+  padding:15px;
+  border-radius:50%;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 0 15px #00f0ff;
+}
+
+/* ===== Scroll Animation ===== */
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:0.8s ease;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div><b>Ilham</b></div>
+  <div>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero fade">
+  <h1>Web Developer Pelajar</h1>
+  <p>Saya membantu UMKM memiliki website modern dan profesional.</p>
+</div>
+
+<section id="services">
+  <h2 class="title fade">Services</h2>
+  <div class="services-grid">
+    <div class="service-card fade">
+      <h3>Website UMKM</h3>
+      <p>Website profesional untuk meningkatkan kepercayaan pelanggan.</p>
+    </div>
+    <div class="service-card fade">
+      <h3>Landing Page</h3>
+      <p>Halaman promosi fokus meningkatkan penjualan produk.</p>
+    </div>
+    <div class="service-card fade">
+      <h3>Redesign Website</h3>
+      <p>Membuat ulang website lama agar terlihat modern dan fresh.</p>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2 class="title fade">Portfolio</h2>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card fade">
+      <img src="pizza.jpg" alt="Website Pizza">
+      <div class="portfolio-content">
+        <h3>Kedai Pizza</h3>
+        <p>Website UMKM modern dan responsive.</p>
+        <a href="pizza.html" target="_blank">
+          <button class="btn">Lihat Demo</button>
+        </a>
+      </div>
+    </div>
+
+    <div class="portfolio-card fade">
+      <img src="kopi.jpg" alt="Website Kopi">
+      <div class="portfolio-content">
+        <h3>Kopi Modern</h3>
+        <p>Website minimalis dengan animasi halus.</p>
+        <a href="kopi.html" target="_blank">
+          <button class="btn">Lihat Demo</button>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" class="cta fade">
+  <h2>Siap Naik Level?</h2>
+  <a href="https://wa.me/6282129942649" target="_blank">
+    <button class="btn">Konsultasi Sekarang</button>
+  </a>
+</section>
+
+<a class="wa" href="https://wa.me/6282129942649" target="_blank">WA</a>
+
+<script>
+const faders = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+  faders.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100){
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
